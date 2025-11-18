@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>العمدي الإخباري</title>
+  <link rel="icon" href="https://img.icons8.com/color/96/000000/news.png" type="image/png">
+  <style>
+    body{margin:0;font-family:Tahoma;background:#f4f6fa;color:#111}
+    header{background:#0b63d6;color:#fff;padding:14px;position:sticky;top:0;z-index:10}
+    nav a{color:#fff;margin:0 10px;text-decoration:none;font-weight:bold}
+    .container{max-width:1100px;margin:auto;padding:16px}
+    .breaking{background:#ff3b30;color:#fff;padding:10px;font-weight:bold;border-radius:8px;margin:10px 0}
+    .search-box{margin:10px 0}
+    input.search{width:100%;padding:10px;border-radius:8px;border:1px solid #ccc}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+    .card{background:#fff;padding:12px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.06)}
+    .card img{width:100%;border-radius:10px}
+    footer{background:#0b63d6;color:#fff;text-align:center;padding:16px;margin-top:20px}
+    .video-frame{width:100%;height:260px;border-radius:10px;border:none}
+    .news-badge{background:#ff3b30;color:white;padding:2px 8px;border-radius:4px;font-size:12px;margin-left:8px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+    <div style="font-size:22px;font-weight:bold">العمدي الإخباري</div>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#videos">فيديوهات</a>
+      <a href="#articles">الأخبار</a>
+      <a href="#top">الأكثر قراءة</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <div class="breaking" id="breakingBox">🔴 عاجل: النائب الأول للرئيس الإيراني يوقع وثيقة التعاون بين أعضاء منظمة شنغهاي</div>
+  
+  <div class="search-box">
+    <input class="search" id="searchInput" placeholder="ابحث في الأخبار...">
+  </div>
+
+  <h2 id="home">آخر الأخبار</h2>
+  <div class="grid" id="newsList"></div>
+
+  <h2 id="top" style="margin-top:30px">الأكثر قراءة</h2>
+  <div class="grid" id="topReads"></div>
+
+  <h2 id="videos" style="margin-top:30px">فيديوهات</h2>
+  <div class="grid" id="videoList"></div>
+
+  <h2 id="articles" style="margin-top:30px">جميع المقالات</h2>
+  <div class="grid" id="allArticles"></div>
+
+  <h2 id="contact" style="margin-top:30px">تواصل معنا</h2>
+  <div class="card">
+    <input id="name" placeholder="الاسم" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin:5px 0">
+    <textarea id="msg" placeholder="رسالتك" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;height:120px;margin:5px 0"></textarea>
+    <button id="sendBtn" style="padding:10px 16px;background:#0b63d6;color:#fff;border:none;border-radius:8px;font-weight:bold">إرسال</button>
+    <div id="sentMsg" style="color:green;display:none;margin-top:10px">تم استلام رسالتك</div>
+  </div>
+</div>
+
+<footer>© العمدي الإخباري 2025</footer>
+
+<script>
+// الأخبار الحقيقية - محدثة
+const news = [
+  {
+    id: 1,
+    title: "النائب الأول للرئيس الإيراني يوقع وثيقة التعاون بين أعضاء منظمة شنغهاي",
+    img: "https://picsum.photos/id/1067/400/250",
+    text: "وقع النائب الأول لرئيس الجمهورية، محمد رضا عارف، وثيقة التعاون الشامل بين الأعضاء الرئيسيين في المنظمة خلال قمة شنغهاي."
+  },
+  {
+    id: 2, 
+    title: "طائرة مسيرة صهيونية تستهدف سيارة في بلدة بليدا بجنوب لبنان",
+    img: "https://picsum.photos/id/1076/400/250",
+    text: "هجوم بطائرة مسيرة استهدف مركبة في المنطقة الجنوبية من لبنان، في تطور جديد للتوترات في المنطقة."
+  },
+  {
+    id: 3,
+    title: "علماء إيرانيون ينجحون في صنع رحم اصطناعي بتقنية النانو",
+    img: "https://picsum.photos/id/112/400/250", 
+    text: "باحثون من مدينة يزد الإيرانية يصممون سقالة نسيجية مبتكرة تتيح نمو خلايا بطانة الرحم في المختبر، إنجاز يفتح آفاقاً جديدة في علاج العقم."
+  },
+  {
+    id: 4,
+    title: "بلومبرغ: الغرب يعد إرشادات جديدة لمراقبة مفتشي الوكالة الدولية",
+    img: "https://picsum.photos/id/116/400/250",
+    text: "سيُناقش الوضع المجهول وموقع مخزون إيران من اليورانيوم الصالح للاستخدام في صنع الأسلحة في اجتماع الوكالة الدولية الأسبوع المقبل."
+  },
+  {
+    id: 5,
+    title: "وزير الخارجية الفنزويلي يشكر إيران على تحذيرها من الانتشار الأمريكي",
+    img: "https://picsum.photos/id/118/400/250",
+    text: "إيفان خيل يعبر عن امتنان فنزويلا لإيران على تحذيرها بشأن تزايد الانتشار العسكري للولايات المتحدة في منطقة البحر الكاريبي."
+  },
+  {
+    id: 6,
+    title: "المتحدث باسم الخارجية الإيرانية: ادعاء كسب الوقت مختلق من إسرائيل",
+    img: "https://picsum.photos/id/121/400/250",
+    text: "إسماعيل بقائي ينفي الادعاءات الإسرائيلية بأن إيران تكسب وقتاً في المحادثات النووية، مؤكداً جدية المفاوضات."
+  }
+];
+
+const videos = [
+  {title: "تغطية خاصة: قمة شنغهاي للتعاون", src: "https://www.youtube.com/embed/dQw4w9WgXcQ"},
+  {title: "تحليل: التطورات النووية الإيرانية", src: "https://www.youtube.com/embed/ysz5S6PUM-U"}
+];
+
+function render(){
+  const list = document.getElementById('newsList');
+  list.innerHTML = news.map(n=>`
+    <div class="card" onclick="openArticle(${n.id})">
+      <img src="${n.img}" alt="${n.title}">
+      <h3>${n.title}</h3>
+      <p>${n.text}</p>
+    </div>`).join('');
+
+  document.getElementById('allArticles').innerHTML = list.innerHTML;
+
+  // الأخبار الأكثر قراءة (أول 3 أخبار)
+  document.getElementById('topReads').innerHTML = news.slice(0, 3).map(n=>`
+    <div class="card">
+      <h4>${n.title}</h4>
+      <p>${n.text}</p>
+    </div>`).join('');
+
+  document.getElementById('videoList').innerHTML = videos.map(v=>`
+    <div class="card">
+      <h4>${v.title}</h4>
+      <iframe class="video-frame" src="${v.src}" allowfullscreen></iframe>
+    </div>`).join('');
+}
+render();
+
+function openArticle(id){
+  const article = news.find(n=>n.id===id);
+  if(!article) return;
+  
+  document.body.innerHTML = `
+    <div class='container' style='padding:20px'>
+      <h1>${article.title}</h1>
+      <img src='${article.img}' alt='${article.title}' style='width:100%;border-radius:10px;margin:10px 0'>
+      <p style='line-height:1.8;font-size:18px'>${article.text}</p>
+      <div style='margin-top:30px;padding:20px;background:#f8f9fa;border-radius:8px'>
+        <h3>تفاصيل الخبر:</h3>
+        <p>${article.text.repeat(2)}</p>
+      </div>
+      <a href='javascript:history.back()' style='display:inline-block;margin-top:20px;font-weight:bold;color:#0b63d6;text-decoration:none'>← عودة للرئيسية</a>
+    </div>`;
+}
+
+// البحث في الأخبار
+document.getElementById("searchInput").addEventListener("input", e=>{
+  const query = e.target.value.trim().toLowerCase();
+  document.getElementById('newsList').innerHTML = news
+    .filter(n=>n.title.toLowerCase().includes(query) || n.text.toLowerCase().includes(query))
+    .map(n=>`
+      <div class="card" onclick="openArticle(${n.id})">
+        <img src="${n.img}" alt="${n.title}">
+        <h3>${n.title}</h3>
+        <p>${n.text}</p>
+      </div>`).join('');
+});
+
+// نموذج التواصل
+document.getElementById("sendBtn").onclick = ()=>{
+  const name = document.getElementById("name").value;
+  const msg = document.getElementById("msg").value;
+  
+  if(name && msg) {
+    document.getElementById("sentMsg").style.display = "block";
+    document.getElementById("name").value = "";
+    document.getElementById("msg").value = "";
+    setTimeout(()=> document.getElementById("sentMsg").style.display = "none", 3000);
+  }
+};
+</script>
+</body>
+</html>
